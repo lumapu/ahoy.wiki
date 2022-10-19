@@ -33,4 +33,4 @@ function f(x: number, y: string): void { }
 ```
 
 
-Source: [](https://github.com/microsoft/vscode/wiki/Coding-Guidelines)
+Source: https://github.com/microsoft/vscode/wiki/Coding-Guidelines
