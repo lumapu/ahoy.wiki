@@ -18,7 +18,6 @@ We use 4 spaces, not tabs.
 * Use "double quotes" for strings
 
 ## Style
-* Only surround loop and conditional bodies with curly braces if they have more than one line. 
 * Open curly braces always go on the same line as whatever necessitates them
 * Parenthesized constructs should have no surrounding whitespace. A single space follows commas, colons, and semicolons in those constructs. For example:
 
