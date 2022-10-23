@@ -1,4 +1,69 @@
 # FAQ Häufig gestellte Fragen
+
+
+* Die Wechselrichter senden nur bei Tag, wenn auch eine Stromproduktion durch die PV Module stattfindet (DC Spannung >16V an einem MPPT-Eingang). 
+
+* Es ist ratsam, einen Elko größer 10µF an die Stromversorgung des nRF24L01+ Moduls zu löten.
+ 
+* Beim Wemos D1 mini ESP8266 Modul sollte bei Problemen der IRQ Pin statt an D3 an D1 / D2 angelötet werden und dies auch in der System Config eingetragen werden.
+
+* Bei Problemen am besten ein fertiges .bin aus den GitHub Actions verwenden.
+
+* Die Sendeleistung nicht gleich auf HIGH oder gar MAX stellen. LOW oder MIN ist in den meisten Fällen die bessere Wahl, da es einen geringeren Einbruch der Versorgungspannung beim Senden bewirkt. 
+
+* Binaries für AhoyDTU gibt es unter: https://github.com/lumapu/ahoy/actions/workflows/compile_esp8266.yml 
+oder https://github.com/lumapu/ahoy/actions/workflows/compile_development.yml 
+
+* Man muss für die o.g. Binaries bei GitHub eingeloggt sein. Die Anmeldung ist kostenlos.
+
+* Das erste Flashen kann z.B. mit dem esp flasher erfolgen: https://www.espressif.com/sites/default/files/tools/flash_download_tool_3.9.3.zip
+
+* Danach kann für Updates die .bin Datei einfach per OTA hochgeladen werden.
+
+* Falls bei Jemandem der ESP nach dem Flashen nicht mehr startet, im Support melden.
+  Es scheint bei neueren Versionen des esp flasher Tools bei manchen Leuten probleme zu geben (konnte ich bei mir nicht feststellen).
+
+* Der Haken bei DoNotChgBin muss weg gemacht werden falls er da ist.
+
+* Wenn gar Nichts geht, ein Erase Flash durchführen und von vorne beginnen.
+
+* AhoyDTU und OpenDTU brauchen eine korrekte NTP Zeit um den Wechselrichter abzufragen.
+
+* Man sollte also als erstes sein WLAN eintragen und zum Internet connecten.
+
+* Man sollte auch etwas bei der max. Panel Power eintragen damit die Irradiation % richtig berechnet werden können.
+ 
+* Not available heißt der Wechselrichter antwortet seit min. 5 Minuten nicht auf die üblichen Anfragen durch die AhoyDTU / OpenDTU.
+
+* Not producing heißt der Wechselrichter hat keine aktuellen Werte zur Leistung übermittelt (d.h. die AC-Leistung <3W).
+
+* Die Autodiscover Funktion in HomeAssistant wird nur getriggert, wenn auch MQTT Nachrichten gesendet werden, also der Wechselrichter auch Daten sendet.
+
+*behoben / veraltet*
+
+~~* Beim ESP32 Wroom32 (38pol.) ist die empfohlene GPIO-Belegung diese hier und im Setup unter Sytem Config, Pinout (Wemos) folgendermaßen einzutragen:~~
+  * ~~CS=D1 (GPIO5)~~
+  * ~~CE=D2 (GPIO4)~~
+  * ~~IRQ=D0 (GPIO16 - no IRQ!)~~
+
+~~* Die Warnmeldung "no IRQ" zu GPIO16 gilt nur für den kleinen Bruder ESP8266 (Wemos) und funktioniert beim ESP32 einwandfrei.~~
+
+~~* Es kann bis zu 30 Minuten dauern, bis der Wechselrichter die erste Antwort auf Anfragen zurücksendet, also nicht gleich nach zwei / drei Minuten Sendeversuchen aufgeben.~~
+
+
+**OpenDTU**
+
+* Binaries für OpenDTU kann man hier laden: https://github.com/tbnobody/OpenDTU/actions/workflows/build.yml
+
+* Bei OpenDTU: 
+  * die opendtu-generic.bin,
+  * die bootloader_dio_40m.bin kommt nach 0x1000,
+  * die partitions.bin nach 0x8000,
+  * die boot_app0.bin nach 0xe000 
+  * und das eigentliche Programm dann nach 0x10000.
+  Beim Update wird nur noch das eigentliche Programm geflasht. 
+
+
 # FAQ  
 
 ## Inhaltsverzeichnis
