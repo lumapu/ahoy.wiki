@@ -439,6 +439,121 @@ Tausche mal noch die DTU ID gegen die richtige, sonst antwortet der WR sich selb
 
 TX 02 72615582 78563412 00 CE 
 
+###### 
+
+Es gibt im Original Code eine Methode um die Baudrate zu ändern: `GetInveterBaudType` und `CHANGE_MOD_2M_250K` bzw. 
+```c
+typedef enum
+{
+    Device_250K = 1,
+    Device_2M = 0,
+    Device_INIT_BAUD = 3
+} BaudType;
+```
+
+die Definition des `BROADCAST` Command
+```c
+#define BROADCAST                           0x02                        //Query network terminal device ID
+#define ANSWER_REQHOST                      (BROADCAST | 0x80 | 0x40)
+#define ANSWER_BROADCAST                    (BROADCAST | 0x80)
+
+#define BROADCAST_ON                        0x18                        //Query the status of terminal A channel
+#define ANSWER_BROADCAST_ON                 (BROADCAST_ON | 0x80)
+
+#define REQ_NUB_BROADCAST                   0x03                        // Request the number of broadcast commands
+#define ANSWER_REQ_NUB_BROADCAST            (REQ_NUB_BROADCAST | 0x80)  //83
+```
+
+und hier die Methode `UsartNrf_Process_Inverter_NetCmd_SearchId`:
+```c
+/***********************************************
+** Function name: Second-generation protocol, broadcast command, search id, receive receipt processing
+** Descriptions:
+** input parameters:
+** output parameters:
+** Returned value:
+*************************************************/
+void UsartNrf_Process_Inverter_NetCmd_SearchId(u8 *pBuffer)
+{
+    static vu16 PortCnt = 0;
+    vu16 i;
+
+    if(PortCnt == 0)
+    {
+        PortCnt = Dtu3Detail.Property.PortNum;//Total number of connections
+    }
+
+    for(i = 0; i < PortCnt; i++)
+    {
+        if(((memcmp(&(pBuffer[10]), (u8 *)MIMajor[i].Property.Pre_Id, 2) != 0) || (memcmp(&(pBuffer[12]), (u8 *)MIMajor[i].Property.Id, 4) != 0)) && ((pBuffer[11] & 0xf0) <= 0x60))
+        {
+            memcpy((u8 *)MIMajor[PortCnt].Property.Pre_Id, (&pBuffer[10]), 2);
+            memcpy((u8 *)MIMajor[PortCnt].Property.Id, (&pBuffer[2]), 4);// The original network id remains unchanged, and the subsequent insert id
+
+            if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_500)
+            {
+                if((MIMajor[PortCnt].Property.Port != MI_500W_A) && (MIMajor[PortCnt].Property.Port != MI_500W_B))
+                {
+                    memcpy((u8 *) & (MIMajor[PortCnt + 1].Property.Id[0]), (u8 *)&MIMajor[PortCnt].Property.Id[0], sizeof(MIMajor[PortCnt].Property.Id));
+                    memcpy((u8 *) & (MIMajor[PortCnt + 1].Property.Pre_Id[0]), (u8 *)&MIMajor[PortCnt].Property.Pre_Id[0], sizeof(MIMajor[PortCnt].Property.Pre_Id));
+                    MIMajor[PortCnt].Property.Port = MI_500W_A;
+                    MIMajor[PortCnt + 1].Property.Port = MI_500W_B;
+                    Dtu3Detail.Property.PortNum = Dtu3Detail.Property.PortNum + 2;
+                }
+            }
+            else if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_1000)
+            {
+                if((MIMajor[PortCnt].Property.Port != MI_1000W_A) && (MIMajor[PortCnt].Property.Port != MI_1000W_B) && (MIMajor[PortCnt].Property.Port != MI_1000W_C) && (MIMajor[PortCnt].Property.Port != MI_1000W_D))
+                {
+                    memcpy((u8 *)&MIMajor[PortCnt + 1].Property.Id[0], (u8 *)&MIMajor[PortCnt].Property.Id[0], sizeof(MIMajor[PortCnt].Property.Id));
+                    memcpy((u8 *)&MIMajor[PortCnt + 1].Property.Pre_Id[0], (u8 *)&MIMajor[PortCnt].Property.Pre_Id[0], sizeof(MIMajor[PortCnt].Property.Pre_Id));
+                    memcpy((u8 *)&MIMajor[PortCnt + 2].Property.Id[0], (u8 *)&MIMajor[PortCnt].Property.Id[0], sizeof(MIMajor[PortCnt].Property.Id));
+                    memcpy((u8 *)&MIMajor[PortCnt + 2].Property.Pre_Id[0], (u8 *)&MIMajor[PortCnt].Property.Pre_Id[0], sizeof(MIMajor[PortCnt].Property.Pre_Id));
+                    memcpy((u8 *)&MIMajor[PortCnt + 3].Property.Id[0], (u8 *)&MIMajor[PortCnt].Property.Id[0], sizeof(MIMajor[PortCnt].Property.Id));
+                    memcpy((u8 *)&MIMajor[PortCnt + 3].Property.Pre_Id[0], (u8 *)&MIMajor[PortCnt].Property.Pre_Id[0], sizeof(MIMajor[PortCnt].Property.Pre_Id));
+                    MIMajor[PortCnt].Property.Port = MI_1000W_A;
+                    MIMajor[PortCnt + 1].Property.Port = MI_1000W_B;
+                    MIMajor[PortCnt + 2].Property.Port = MI_1000W_C;
+                    MIMajor[PortCnt + 3].Property.Port = MI_1000W_D;
+                    Dtu3Detail.Property.PortNum = Dtu3Detail.Property.PortNum + 4;
+                }
+            }
+            else if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_250)
+            {
+                MIMajor[PortCnt].Property.Port = MI_250W; // 0x01
+                Dtu3Detail.Property.PortNum = Dtu3Detail.Property.PortNum + 1;
+            }
+
+            if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_250)
+            {
+                PortCnt = PortCnt + 1;
+                i  = i + 1;
+            }
+            else if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_500)
+            {
+                PortCnt = PortCnt + 2;
+                i = i + 2;
+            }
+            else if(UsartNrf_GetInvterType((u8 *)MIMajor[PortCnt].Property.Pre_Id) == Inverter_1000)
+            {
+                PortCnt = PortCnt + 4;
+                i = i + 4;
+            }
+
+            MIReal[PortNO].Data.NetStatus = (u8)((PortCnt * 100) / PORT_LEN);
+
+            if(PortCnt >= PORT_LEN)
+            {
+                return;
+            }
+
+            return;
+        }
+    }
+
+    return ;
+}
+```
 
 ##### HM Kommandos
 ```text
