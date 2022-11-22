@@ -19,6 +19,7 @@
       - [InverterDevInform_All | 0x01](#inverterdevinform_all--0x01)
       - [HardWareConfig | 0x03](#hardwareconfig--0x03)
       - [SimpleCalibrationPara | 0x04](#simplecalibrationpara--0x04)
+      - [SystemConfigPara | 0x05](#systemconfigpara--0x05)
     - [Wie kann man den Device Status prüfen](#wie-kann-man-den-device-status-prüfen)
       - [RealTimeRunData_Debug | 0x0B](#realtimerundata_debug--0x0b)
       - [RealTimeRunData_Reality | 0x0C](#realtimerundata_reality--0x0c)
