@@ -944,6 +944,47 @@ RX 95 72615582 72615582 81 0001 03E9 03EE 03EB FFEC 659D 11            UsartNrf3
                                                ^^^^------------------- 
 ```
 
+#### SystemConfigPara | 0x05
+
+<details><summary>traces</summary>
+<p>
+
+Damit setze ich aktuell das Limit:
+
+```
+11:25:28.070 > Limit Non-Persistent: 98 %
+11:25:28.070 > TX Channel: 61 --> 51 71 60 35 46 78 56 34 12 81 0B 00 03 D4 00 01 DC 80 3B 
+11:25:28.130 > RX D1 71 60 35 46 71 60 35 46 81 00 00 0B 00 14 07 48 
+11:25:30.103 > RX Period End
+11:25:30.103 > Success
+```
+
+und das ist SytemConfigPara:
+
+```
+11:25:37.358 > TX Channel: 61 --> 15 71 60 35 46 78 56 34 12 80 05 00 63 30 1E 8B 00 00 00 00 00 00 00 00 16 A7 8D 
+11:25:37.416 > RX 95 71 60 35 46 71 60 35 46 81 00 01 03 D4 00 00 03 E8 FF FF FF FF 01 68 2D 38 55 
+11:25:37.596 > RX Period End
+11:25:37.596 > Success
+```
+
+03 D4 = 98.0 % und in der SystemConfigPara steht auch 03 D4 gefolgt von 03 E8 = 100.0 %
+Im ersten sind es 98%. also 03 D4... im 2. ist es auch 03 D4 (es ist das 3. und 4. Byte der Antwort)
+
+Für die MI-Modelle wurde auch eine längere Zeit gemessen, bis das neue Limit überhaupt erreicht wird und greift.
+Obwohl der SystemConfigPara m.E. dem Namen nach eigentlich den Soll-Zustand abbilden sollte.
+
+Wenn man das SystemConfigPara zu schnell nach dem ActivePowerLimit schickt bekommt man im EventLog neue Einträge
+
+Das oben sind 10 Sekunden Unterschied, heißt also Du musst 15-20 Sekunden warten oder das waren mehrere Versuche ?
+Das interessante ist, ich bekomme teilweise 5 Sek nach ActivePowerLimit setzen schon eine Antwort aber erhalte dann eben Log Einträge. 
+Bei 5 Min Differenz habe ich keine Log Einträge. Während der 5min kann ich problemlos die Stats lesen.
+
+Der SystemConfigPara Kommando ist im original DTU Pro Source Code leider nur in Ansätzen implementiert. 
+So fehlt u.a. die dafür vorgesehene UsartNrf3_Process_DevInform_SystemConfig() Methode.
+Diese wird übrigens auch für HardWareConfig vorgesehen, aber das ist halt auch nur ein Kommentar / Stub.
+
+
 ### Wie kann man den Device Status prüfen
 
 #### RealTimeRunData_Debug | 0x0B
