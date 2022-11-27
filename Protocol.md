@@ -968,6 +968,8 @@ und das ist SytemConfigPara:
 11:25:37.596 > RX Period End
 11:25:37.596 > Success
 ```
+</p>
+</details>
 
 03 D4 = 98.0 % und in der SystemConfigPara steht auch 03 D4 gefolgt von 03 E8 = 100.0 %
 Im ersten sind es 98%. also 03 D4... im 2. ist es auch 03 D4 (es ist das 3. und 4. Byte der Antwort)
