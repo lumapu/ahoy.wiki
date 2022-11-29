@@ -1927,6 +1927,53 @@ Sowas wie EleEnergySet `0x01` und AntitheftParaSet `0x04`
 * Type_Init (`0xFF`)
 Das SubCmd = Type_Init (`0xFF`) scheint nur bei MainCmd = DOWN_PRO (`0x0E`) oder DOWN_DAT (`0x0A`) verwendet zu werden.
 
+O&M > **Grid Profile Management**
+
+File Name | Alias | Device Ver.
+--- | --- | ---
+DE_VDE4105_2011 |  | Gen3
+DE_VDE4105_2018 |  | Gen3
+Germany_VDE4105 |  | Gen2
+LN_50Hz |  | Gen2
+
+
+File Name: **DE_VDE4105_2011**
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | DE_VDE4105_2011 (?) |
+2 | H/LVRT (?) |
+3 | Nominal Voltage (NV) | 230 | V | ~
+4 | Low Voltage 1 (LV1) | 184 | V | 170~184
+5 | LV1 Maximum Trip Time (MTT) | 0.1 | s | ~
+6 | High Voltage 1 (HV1) | 264.5 | V | 264.5~270
+7 | HV1 Maximum Trip Time (MTT) | 0.1 | s | ~
+8 | 10 mins Average High Voltage (AHV) | 253 | V | 253~260
+9 | H/LFRT (?) |
+10 | Nominal Frequency | 50 | Hz | ~
+11 | Low Frequency 1 (LF1) | 47.5 | Hz | 47~49.5
+12 | LF1 Maximum Trip Time (MTT) | 0.1 | s | ~
+13 | High Frequency 1 (HF1) | 51.5 | Hz | 50.5~53.5
+14 | HF1 Maximum Trip Time (MTT) | 0.1 | s | ~
+15 | Islanding Detection (?) |
+16 | ID Function Activated | 1 |  | 0~1
+17 | Reconnection (RT) (?) |
+18 | Reconnect Time (RT) | 65 | s | 10~300
+19 | Reconnect High Voltage (RHV) | 264.5 | V | 253~264.5
+20 | Reconnect Low Voltage (RLV) | 184 | V | 182~210
+21 | Reconnect High Frequency (RHF) | 51.5 | V | 50.5~52
+22 | Reconnect Low Frequency (RLF) | 47.5 | V | 47~49.5
+23 | Short Interruption Reconnect Time (SRT) | 8 | s | ~
+24 | Short Interruption Time (SIT) | 3 | s | ~
+25 | Ramp Rates (RR) |
+26 | Normal Ramp up Rate (RUR_NM) | 20 | Rated%/s | 10~100
+27 | Soft Start Ramp up Rate (RUR_SS) | 10 | Rated%/s | 0.1~20
+28 | Active Power Control (APC) (?) |
+29 | APC Function Activated | 1 |  | 0~1
+
+Save and generate new profile
+
+
 
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
