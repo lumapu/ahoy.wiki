@@ -2146,6 +2146,23 @@ SN | Name | Value | Unit | Range
 
 Save and generate new profile
 
+#### File Name: AT-OVE-E-8001
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **Voltage limits and trip time** |
+2 | Over voltage limit | 264.5 | V | ~
+3 | Under voltage limit | 184 | V | ~
+4 | Average over voltage | `253.11` | V | 253~264.5
+5 | **Frequency limits and trip time** |
+6 | Over frequency limit | 51.5 | Hz | ~
+7 | Under frequency limit | 47.5 | Hz | ~
+8 | **Reconnect time** |
+9 | Short term reconnect time | `8` | s | 5~10
+10 | Long term reconnect time | `65` | s | 60~300
+
+Save and generate new profile
+
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
 Das ist ein Fehler bzw. eine Fehlermeldung.
