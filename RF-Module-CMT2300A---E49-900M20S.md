@@ -6,9 +6,9 @@ Some Closeup Shots of the Circuitry
 
 Some Details about the Software Library
 
-https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/AN142_CMT2300AW_Quick_Start_Guide-Rev0.8.pdf
-https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/AN144-CMT2300AW_RSSI_Usage_Guideline_EN_V0.9.pdf
-https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/E49-900M20S-Usermanual_EN_v1.0.pdf
+[CMT2300AW_Quick_Start_Guide-Rev0.8](https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/AN142_CMT2300AW_Quick_Start_Guide-Rev0.8.pdf)
+[CMT2300AW_RSSI_Usage_Guideline_EN_V0.9](https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/AN144-CMT2300AW_RSSI_Usage_Guideline_EN_V0.9.pdf)
+[E49-900M20S-Usermanual_EN](https://github.com/DanielR92/CMT2300A/blob/main/EBYTE/E49-900M20S-Usermanual_EN_v1.0.pdf)
 
 
 ## Software
