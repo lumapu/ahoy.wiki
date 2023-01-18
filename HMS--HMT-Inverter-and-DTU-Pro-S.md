@@ -20,8 +20,3 @@ A CMT2300A chip is installed in the transmitter and receiver unit. This chip tak
 ## Hardware
 ### Original DTU
 <coming soon>
-
-## Software
-### CMT2300A
-In order to put the module into operation, it is necessary to configure it before use.
-Please take the memory table from the datasheet to set the exact desired configuration. To speak to the WR later, a specific configuration must be stored. - The complete information can be found in the "cmt2300a_params.h" file.
