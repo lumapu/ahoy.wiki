@@ -6,4 +6,6 @@ Closeup Photos of the open DTU Pro S and HMS-101 Modules without protective meta
 
 Links to several github issues which have so far documented the details
 
-Link to the CMT2300A wiki sub-page
+
+
+1. [CMT2300A RX/TX-Module](https://github.com/lumapu/ahoy/wiki/RF-Module-CMT2300A---E49-900M20S)
