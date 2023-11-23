@@ -1951,6 +1951,8 @@ LN_50Hz |  | Gen2
 - [File Name: **Germany_VDE4105**](#file-name-germany_vde4105)
 - [File Name: **LN_50Hz**](#file-name-ln_50hz)
 
+The Grid Profile's documented in the OpenDTU Wiki  https://github.com/tbnobody/OpenDTU/wiki/Grid-Profile-Parser can be parsed using the python source code from @noone2k here: https://gist.github.com/noone2k/0b3a116a6f35286abef7199b62a0777a
+
 #### File Name: **AT_TOR_Erzeuger_default**
 
 SN | Name | Value | Unit | Range
