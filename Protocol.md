@@ -1,54 +1,63 @@
-  - [Protokoll](#protokoll)
-    - [Welche Kanäle werden für Senden / Empfangen verwendet](#welche-kanäle-werden-für-senden--empfangen-verwendet)
-    - [Was ist Channel Hopping](#was-ist-channel-hopping)
-    - [Wie sehen Kommandos oder gesendete / empfangene Frames aus](#wie-sehen-kommandos-oder-gesendete--empfangene-frames-aus)
-    - [Was ist eine SingleFrameID / sind MultiFrameIDs](#was-ist-eine-singleframeid--sind-multiframeids)
-    - [Welche Prüfsummen (CRC = Cyclic Redundancy Check) gibt es und über welchen Teil der Nachrichten werden sie gebildet](#welche-prüfsummen-crc--cyclic-redundancy-check-gibt-es-und-über-welchen-teil-der-nachrichten-werden-sie-gebildet)
-    - [Wie wird die CRC16 bzw. CRC-Modus berechnet](#wie-wird-die-crc16-bzw-crc-modus-berechnet)
-    - [Wie wird die CRC8 berechnet](#wie-wird-die-crc8-berechnet)
-    - [Wie kann man einen Zeitstempel berechnen](#wie-kann-man-einen-zeitstempel-berechnen)
-    - [Was sind Backward/ForwardSubstitution](#was-sind-backwardforwardsubstitution)
-    - [Welche Kommandos (MainCmd) und Sub Kommandos (SubCmd) gibt es ?](#welche-kommandos-maincmd-und-sub-kommandos-subcmd-gibt-es-)
-      - [Traces der DTU Pro](#traces-der-dtu-pro)
-        - [MI Kommandos](#mi-kommandos)
-      - [BROADCAST 0x02](#broadcast-0x02)
-        - [HM Kommandos](#hm-kommandos)
-    - [Welche Device Info REQ_ARW_DAT_ALL (0x15) Sub Kommandos gibt es](#welche-device-info-req_arw_dat_all-0x15-sub-kommandos-gibt-es)
-    - [Wie funktioniert das Status selbst Prüfen GetSelfCheckState (0x1E) Sub Kommando](#wie-funktioniert-das-status-selbst-prüfen-getselfcheckstate-0x1e-sub-kommando)
-      - [InverterDevInform_Simple | 0x00](#inverterdevinform_simple--0x00)
-      - [InverterDevInform_All | 0x01](#inverterdevinform_all--0x01)
-      - [HardWareConfig | 0x03](#hardwareconfig--0x03)
-      - [SimpleCalibrationPara | 0x04](#simplecalibrationpara--0x04)
-      - [SystemConfigPara | 0x05](#systemconfigpara--0x05)
-    - [Wie kann man den Device Status prüfen](#wie-kann-man-den-device-status-prüfen)
-      - [RealTimeRunData_Debug | 0x0B](#realtimerundata_debug--0x0b)
-      - [RealTimeRunData_Reality | 0x0C](#realtimerundata_reality--0x0c)
-    - [Wie sieht das Device Info Kommando Alarm Data 0x11 / Alarm Update 0x12 aus ?](#wie-sieht-das-device-info-kommando-alarm-data-0x11--alarm-update-0x12-aus-)
-      - [InternalData | 0x14](#internaldata--0x14)
-      - [GetLossRate | 0x15](#getlossrate--0x15)
-      - [GetSelfCheckState | 0x1E](#getselfcheckstate--0x1e)
-      - [InitDataState | 0xFF](#initdatastate--0xff)
-    - [Welche Device Control DEVCONTROL_ALL (0x51) Sub Kommandos gibt es](#welche-device-control-devcontrol_all-0x51-sub-kommandos-gibt-es)
-    - [Wie sieht ein Device Control Kommando aus ?](#wie-sieht-ein-device-control-kommando-aus-)
-    - [Wie kann man das Passwort setzen / zurücksetzen](#wie-kann-man-das-passwort-setzen--zurücksetzen)
-    - [Wie funktioniert das Active Power Limit (0x0B) Sub Kommando](#wie-funktioniert-das-active-power-limit-0x0b-sub-kommando)
-    - [Wie funktioniert das Reactive Power Limit Setzen (0x0D) Kommando](#wie-funktioniert-das-reactive-power-limit-setzen-0x0d-kommando)
-    - [Wie funktioniert das Power Faktor Setzen (0x0D) Kommando](#wie-funktioniert-das-power-faktor-setzen-0x0d-kommando)
-    - [Welche Parameter Setzen PARASET_ALL (0x52) Kommandos gibt es](#welche-parameter-setzen-paraset_all-0x52-kommandos-gibt-es)
-    - [Welche File Multi-Package Kommandos gibt es](#welche-file-multi-package-kommandos-gibt-es)
-    - [Wie wird das DOWN_PRO (0x0E) / DOWN_DAT (0x0A) verwendet](#wie-wird-das-down_pro-0x0e--down_dat-0x0a-verwendet)
-      - [File Name: **AT_TOR_Erzeuger_default**](#file-name-at_tor_erzeuger_default)
-      - [File Name: **DE_VDE4105_2011**](#file-name-de_vde4105_2011)
-      - [File Name: **DE_VDE4105_2018**](#file-name-de_vde4105_2018)
-      - [File Name: **AT-OVE-E-8001**](#file-name-at-ove-e-8001)
-      - [File Name: **Germany_VDE4105**](#file-name-germany_vde4105)
-      - [File Name: **LN_50Hz**](#file-name-ln_50hz)
-    - [Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF](#was-bedeutet-die-antwort-answer_exception_multi_one-0xf1-bzw-answer_exception_one_multi-0xff)
-  - [Funkverbindung](#funkverbindung)
-    - [Wird Auto-ACK vom Wechselrichter beim nRF24L01+ unterstützt](#wird-auto-ack-vom-wechselrichter-beim-nrf24l01-unterstützt)
-  - [Reverse Engineering](#reverse-engineering)
-    - [Wo und wie kann das Protokoll mitgeschnitten werden](#wo-und-wie-kann-das-protokoll-mitgeschnitten-werden)
-    - [Was ist ein Scanner und welche gibt es](#was-ist-ein-scanner-und-welche-gibt-es)
+- [Protokoll](#protokoll)
+  - [Welche Kanäle werden für Senden / Empfangen verwendet](#welche-kanäle-werden-für-senden--empfangen-verwendet)
+  - [Was ist Channel Hopping](#was-ist-channel-hopping)
+  - [Wie sehen Kommandos oder gesendete / empfangene Frames aus](#wie-sehen-kommandos-oder-gesendete--empfangene-frames-aus)
+  - [Was ist eine SingleFrameID / sind MultiFrameIDs](#was-ist-eine-singleframeid--sind-multiframeids)
+  - [Welche Prüfsummen (CRC = Cyclic Redundancy Check) gibt es und über welchen Teil der Nachrichten werden sie gebildet](#welche-prüfsummen-crc--cyclic-redundancy-check-gibt-es-und-über-welchen-teil-der-nachrichten-werden-sie-gebildet)
+  - [Wie wird die CRC16 bzw. CRC-Modus berechnet](#wie-wird-die-crc16-bzw-crc-modus-berechnet)
+  - [Wie wird die CRC8 berechnet](#wie-wird-die-crc8-berechnet)
+  - [Wie kann man einen Zeitstempel berechnen](#wie-kann-man-einen-zeitstempel-berechnen)
+  - [Was sind Backward/ForwardSubstitution](#was-sind-backwardforwardsubstitution)
+  - [Welche Kommandos (MainCmd) und Sub Kommandos (SubCmd) gibt es ?](#welche-kommandos-maincmd-und-sub-kommandos-subcmd-gibt-es-)
+    - [Traces der DTU Pro](#traces-der-dtu-pro)
+      - [MI Kommandos](#mi-kommandos)
+    - [BROADCAST 0x02](#broadcast-0x02)
+        - [](#)
+      - [HM Kommandos](#hm-kommandos)
+  - [Welche Device Info REQ\_ARW\_DAT\_ALL (0x15) Sub Kommandos gibt es](#welche-device-info-req_arw_dat_all-0x15-sub-kommandos-gibt-es)
+  - [Wie funktioniert das Status selbst Prüfen GetSelfCheckState (0x1E) Sub Kommando](#wie-funktioniert-das-status-selbst-prüfen-getselfcheckstate-0x1e-sub-kommando)
+    - [InverterDevInform\_Simple | 0x00](#inverterdevinform_simple--0x00)
+    - [InverterDevInform\_All | 0x01](#inverterdevinform_all--0x01)
+    - [HardWareConfig | 0x03](#hardwareconfig--0x03)
+    - [SimpleCalibrationPara | 0x04](#simplecalibrationpara--0x04)
+    - [SystemConfigPara | 0x05](#systemconfigpara--0x05)
+  - [Wie kann man den Device Status prüfen](#wie-kann-man-den-device-status-prüfen)
+    - [RealTimeRunData\_Debug | 0x0B](#realtimerundata_debug--0x0b)
+    - [RealTimeRunData\_Reality | 0x0C](#realtimerundata_reality--0x0c)
+  - [Wie sieht das Device Info Kommando Alarm Data 0x11 / Alarm Update 0x12 aus ?](#wie-sieht-das-device-info-kommando-alarm-data-0x11--alarm-update-0x12-aus-)
+    - [InternalData | 0x14](#internaldata--0x14)
+    - [GetLossRate | 0x15](#getlossrate--0x15)
+    - [GetSelfCheckState | 0x1E](#getselfcheckstate--0x1e)
+    - [InitDataState | 0xFF](#initdatastate--0xff)
+  - [Welche Device Control DEVCONTROL\_ALL (0x51) Sub Kommandos gibt es](#welche-device-control-devcontrol_all-0x51-sub-kommandos-gibt-es)
+  - [Wie sieht ein Device Control Kommando aus ?](#wie-sieht-ein-device-control-kommando-aus-)
+  - [Wie kann man das Passwort setzen / zurücksetzen](#wie-kann-man-das-passwort-setzen--zurücksetzen)
+  - [Wie funktioniert das Active Power Limit (0x0B) Sub Kommando](#wie-funktioniert-das-active-power-limit-0x0b-sub-kommando)
+  - [Wie funktioniert das Reactive Power Limit Setzen (0x0D) Kommando](#wie-funktioniert-das-reactive-power-limit-setzen-0x0d-kommando)
+  - [Wie funktioniert das Power Faktor Setzen (0x0D) Kommando](#wie-funktioniert-das-power-faktor-setzen-0x0d-kommando)
+  - [Welche Parameter Setzen PARASET\_ALL (0x52) Kommandos gibt es](#welche-parameter-setzen-paraset_all-0x52-kommandos-gibt-es)
+  - [Welche File Multi-Package Kommandos gibt es](#welche-file-multi-package-kommandos-gibt-es)
+  - [Wie wird das DOWN\_PRO (0x0E) / DOWN\_DAT (0x0A) verwendet](#wie-wird-das-down_pro-0x0e--down_dat-0x0a-verwendet)
+    - [File Name: **AT\_TOR\_Erzeuger\_default**](#file-name-at_tor_erzeuger_default)
+    - [File Name: **AT\_TOR\_Erzeuger\_default-test**](#file-name-at_tor_erzeuger_default-test)
+    - [File Name: **CA\_Rule21\_240V**](#file-name-ca_rule21_240v)
+    - [File Name: **CH\_NA EEA-NE7–CH2020**](#file-name-ch_na-eea-ne7ch2020)
+    - [File Name: **CN\_NBT32004\_2018**](#file-name-cn_nbt32004_2018)
+    - [File Name: **DE\_VDE4105\_2011**](#file-name-de_vde4105_2011)
+    - [File Name: **DE\_VDE4105\_2018**](#file-name-de_vde4105_2018)
+    - [File Name: **ES\_RD1699**](#file-name-es_rd1699)
+    - [File Name: **NF\_EN\_50549-1:2019**](#file-name-nf_en_50549-12019)
+    - [File Name: **NL\_EN50438**](#file-name-nl_en50438)
+    - [File Name: **AT-OVE-E-8001**](#file-name-at-ove-e-8001)
+    - [File Name: **Germany\_VDE4105**](#file-name-germany_vde4105)
+    - [File Name: **LN\_50Hz**](#file-name-ln_50hz)
+    - [File Name: **XXX**](#file-name-xxx)
+  - [Was bedeutet die Antwort ANSWER\_EXCEPTION\_MULTI\_ONE 0xF1 bzw. ANSWER\_EXCEPTION\_ONE\_MULTI 0xFF](#was-bedeutet-die-antwort-answer_exception_multi_one-0xf1-bzw-answer_exception_one_multi-0xff)
+- [Funkverbindung](#funkverbindung)
+  - [Wird Auto-ACK vom Wechselrichter beim nRF24L01+ unterstützt](#wird-auto-ack-vom-wechselrichter-beim-nrf24l01-unterstützt)
+- [Reverse Engineering](#reverse-engineering)
+  - [Wo und wie kann das Protokoll mitgeschnitten werden](#wo-und-wie-kann-das-protokoll-mitgeschnitten-werden)
+  - [Was ist ein Scanner und welche gibt es](#was-ist-ein-scanner-und-welche-gibt-es)
 
 ------------------------------------------------------------------------------------------
 
@@ -1938,18 +1947,36 @@ O&M > **Grid Profile Management**
 File Name | Alias | Device Ver.
 --- | --- | ---
 AT_TOR_Erzeuger_default |  | Gen3
+AT_TOR_Erzeuger_default-test |  | Gen3
+CA_Rule21_240V |  | Gen3
+CH\_NA EEA-NE7–CH2020 |  | Gen3
+CN\_NBT32004\_2018 |  | Gen3
 DE_VDE4105_2011 |  | Gen3
 DE_VDE4105_2018 |  | Gen3
+ES\_RD1699 |  | Gen3
+NF\_EN\_50549-1:2019 |  | Gen3
+NL\_EN50438 |  | Gen3
+- |  | Gen3
 AT-OVE-E-8001 |  | Gen2
 Germany_VDE4105 |  | Gen2
 LN_50Hz |  | Gen2
 
-- [File Name: **AT_TOR_Erzeuger_default**](#file-name-at_tor_erzeuger_default)
-- [File Name: **DE_VDE4105_2011**](#file-name-de_vde4105_2011)
-- [File Name: **DE_VDE4105_2018**](#file-name-de_vde4105_2018)
+- [File Name: **AT\_TOR\_Erzeuger\_default**](#file-name-at_tor_erzeuger_default)
+- [File Name: **AT\_TOR\_Erzeuger\_default-test**](#file-name-at_tor_erzeuger_default-test)
+- [File Name: **CA\_Rule21\_240V**](#file-name-ca_rule21_240v)
+- [File Name: **CH\_NA EEA-NE7–CH2020**](#file-name-ch_na-eea-ne7ch2020)
+- [File Name: **CN\_NBT32004\_2018**](#file-name-cn_nbt32004_2018)
+- [File Name: **DE\_VDE4105\_2011**](#file-name-de_vde4105_2011)
+- [File Name: **DE\_VDE4105\_2018**](#file-name-de_vde4105_2018)
+- [File Name: **ES\_RD1699**](#file-name-es_rd1699)
+- [File Name: **NF\_EN\_50549-1:2019**](#file-name-nf_en_50549-12019)
+- [File Name: **NL\_EN50438**](#file-name-nl_en50438)
+
 - [File Name: **AT-OVE-E-8001**](#file-name-at-ove-e-8001)
-- [File Name: **Germany_VDE4105**](#file-name-germany_vde4105)
-- [File Name: **LN_50Hz**](#file-name-ln_50hz)
+- [File Name: **Germany\_VDE4105**](#file-name-germany_vde4105)
+- [File Name: **LN\_50Hz**](#file-name-ln_50hz)
+
+- [File Name: **XXX**](#file-name-xxx)
 
 The Grid Profile's documented in the OpenDTU Wiki  https://github.com/tbnobody/OpenDTU/wiki/Grid-Profile-Parser can be parsed using the python source code from @noone2k here: https://gist.github.com/noone2k/0b3a116a6f35286abef7199b62a0777a
 
@@ -2023,457 +2050,6 @@ SN | Name | Value | Unit | Range
 
 </p>
 </details>
-
-Save and generate new profile
-
-#### File Name: **DE_VDE4105_2011**
-
-<details><summary>Details VDE_4105_2011</summary>
-<p>
-
-SN | Name | Value | Unit | Range
---- | --- | --- | --- | ---
-1 | **DE_VDE4105_2011** (?) |
-2 | **H/LVRT** (?) |
-3 | Nominal Voltage (NV) | 230 | V | ~
-4 | Low Voltage 1 (LV1) | `184` | V | 170~184
-5 | LV1 Maximum Trip Time (MTT) | 0.1 | s | ~
-6 | High Voltage 1 (HV1) | `264.5` | V | 264.5~270
-7 | HV1 Maximum Trip Time (MTT) | 0.1 | s | ~
-8 | 10 mins Average High Voltage (AHV) | `253` | V | 253~260
-9 | **H/LFRT** (?) |
-10 | Nominal Frequency | 50 | Hz | ~
-11 | Low Frequency 1 (LF1) | `47.5` | Hz | 47~49.5
-12 | LF1 Maximum Trip Time (MTT) | 0.1 | s | ~
-13 | High Frequency 1 (HF1) | `51.5` | Hz | 50.5~53.5
-14 | HF1 Maximum Trip Time (MTT) | 0.1 | s | ~
-15 | **Islanding Detection** (?) |
-16 | ID Function Activated | `1` |  | 0~1
-17 | **Reconnection (RT)** (?) |
-18 | Reconnect Time (RT) | `65` | s | 10~300
-19 | Reconnect High Voltage (RHV) | `264.5` | V | 253~264.5
-20 | Reconnect Low Voltage (RLV) | `184` | V | 182~210
-21 | Reconnect High Frequency (RHF) | `51.5` | V | 50.5~52
-22 | Reconnect Low Frequency (RLF) | `47.5` | V | 47~49.5
-23 | Short Interruption Reconnect Time (SRT) | 8 | s | ~
-24 | Short Interruption Time (SIT) | 3 | s | ~
-25 | **Ramp Rates (RR)** |
-26 | Normal Ramp up Rate (RUR_NM) | `20` | Rated%/s | 10~100
-27 | Soft Start Ramp up Rate (RUR_SS) | `10` | Rated%/s | 0.1~20
-28 | **Active Power Control (APC)** (?) |
-29 | APC Function Activated | `1` |  | 0~1
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **DE_VDE4105_2018**
-
-<details><summary>Details DE_VDE4105_2018</summary>
-<p>
-
-SN | Name | Value | Unit | Range
---- | --- | --- | --- | ---
-1 | **DE_VDE4105_2018** (?) |
-2 | **H/LVRT** (?) |
-3 | Nominal Voltage (NV) | 230 | V | ~
-4 | Low Voltage 1 (LV1) | `184` | V | 160~195.5
-5 | LV1 Maximum Trip Time (MTT) | 3 | s | 3~3
-6 | High Voltage 1 (HV1) | `287.5` | V | 270~287.5
-7 | HV1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
-8 | Low Voltage 2 (LV2) | `103.5` | V | 100~150
-9 | LV2 Maximum Trip Time (MTT) | 0.3 | s | 0.3~0.3
-10 | 10 mins Average High Voltage (AHV) | `253` | V | 250~270
-11 | **H/LFRT** (?) |
-12 | Nominal Frequency | 50 | Hz | ~
-13 | Low Frequency 1 (LF1) | `47.5` | Hz | 47.5~49.9
-14 | LF1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
-15 | High Frequency 1 (HF1) | `51.5` | Hz | 50.1~51.5
-16 | HF1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
-17 | **Islanding Detection** (?) |
-18 | ID Function Activated | `1` |  | 0~1
-19 | **Reconnection (RT)** (?) |
-20 | Reconnect Time (RT) | `60` | s | 10~300
-21 | Reconnect High Voltage (RHV) | `253` | V | 240~253
-22 | Reconnect Low Voltage (RLV) | `195.5` | V | 195.5~210
-23 | Reconnect High Frequency (RHF) | `50.1` | s | 50.1~50.9
-24 | Reconnect Low Frequency (RLF) | `47.5` | s | 47.5~49.9
-25 | **Ramp Rates (RR)** |
-26 | Normal Ramp up Rate (RUR_NM) | `20` | Rated%/s | 5~100
-27 | Soft Start Ramp up Rate (RUR_SS) | `0.16` | Rated%/s | 0.1~10
-28 | **Frequency Watt (FW)** (?) |
-29 | FW Function Activated | `1` |  | 0~1
-30 | Start of Frequency Watt Droop (Fstart) | `50.2` | Hz | 50.2~52
-31 | FW Droop Slope (Kpower_Freq) | `40` | Pn%/Hz | 16.7~100
-32 | Recovery Ramp Rate (RRR) | `0.16` | Pn%/s | 0.1~50
-33 | Recovery High Frequency (RVHF) | `50.2` | Hz | 50.1~52
-34 | Recovery Low Frequency (RVLF) | `49.8` | Hz | 49~49.9
-35 | **Active Power Control (APC)** (?) |
-36 | APC Function Activated | `1` |  | 0~1
-37 | Power Ramp Rate (PRR) | `100` | Pn%/s | 0.33~100
-38 | **Volt Var (VV)** (?) |
-39 | VV Function Activated | `0` |  | 0~1
-40 | Voltage Set Point V1 | 213.9 | V | ~
-41 | Reactive Set Point Q1 | `30` | %Pn | 0~100
-42 | Voltage Set Point V2 | 223.1 | V | ~
-43 | Voltage Set Point V3 | 236.9 | V | ~
-44 | Voltage Set Point V4 | 246.1 | V | ~
-41 | Reactive Set Point Q4 | `30` | %Pn | 0~100
-46 | **Specified Power Factor (SPF)** (?) |
-47 | SPF Function Activated | `0` |  | 0~1
-48 | Power Factor (PF) | `v` `0.95` |  | 0.9~1
-49 | **Watt Power Factor (WPF)** (?) |
-50 | WPF Function Activated | `0` |  | 0~1
-51 | Start of Power of WPF (Pstart) | 50 | %Pn | ~
-52 | Power Factor ar Rated Power (RFRP) | `0.95` |  | 0.8~1
-53 | **Reactive Power Control (RPC)** (?) |
-54 | RPC Function Activated | `0` |  | 0~1
-55 | Reactive Power (VAR) | `v` `0` | %Sn | 0~50
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **AT-OVE-E-8001**
-
-<details><summary>AT-OVE-E-8001</summary>
-<p>
-
-SN | Name | Value | Unit | Range
---- | --- | --- | --- | ---
-1 | **Voltage limits and trip time** |
-2 | Over voltage limit | 264.5 | V | ~
-3 | Under voltage limit | 184 | V | ~
-4 | Average over voltage | `253.11` | V | 253~264.5
-5 | **Frequency limits and trip time** |
-6 | Over frequency limit | 51.5 | Hz | ~
-7 | Under frequency limit | 47.5 | Hz | ~
-8 | **Reconnect time** |
-9 | Short term reconnect time | `8` | s | 5~10
-10 | Long term reconnect time | `65` | s | 60~300
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **Germany_VDE4105**
-
-<details><summary>Details Germany_VDE4105</summary>
-<p>
-
-SN | Name | Value | Unit | Range
---- | --- | --- | --- | ---
-1 | **Voltage limits and trip time** |
-2 | Over voltage limit | 264.5 | V | ~
-3 | Under voltage limit | 184 | V | ~
-4 | Average over voltage | `253` | V | 253~260
-5 | **Frequency limits and trip time** |
-6 | Over frequency limit | 51.5 | Hz | ~
-7 | Under frequency limit | 47.5 | Hz | ~
-8 | **Reconnect time** |
-9 | Short term reconnect time | `8` | s | 5~10
-10 | Long term reconnect time | `65` | s | 60~300
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **LN_50Hz**
-
-<details><summary>Details LN_50Hz</summary>
-<p>
-
-SN | Name | Value | Unit | Range
---- | --- | --- | --- | ---
-1 | **Voltage limits and trip time** |
-2 | Over voltage limit | 280 | V | ~
-3 | Over voltage limit trip time | 0.1 | s | ~
-4 | Over voltage limit (slow) | `255` | V | 240~270
-5 | Over voltage limit trip time (slow) | `0.5` | s | 0.1~20
-6 | Under voltage limit | 110 | V | ~
-7 | Under voltage limit trip time | 0.1 | s | ~
-8 | Under voltage limit (slow) | `170` | V | 170~220
-9 | Under voltage limit trip time (slow) | `0.5` | s | 0.1~20
-10 | **Frequency limits and trip time** |
-11 | Over frequency limit | 54 | Hz | ~
-12 | Over frequency limit trip time | `0.1` | s | 0.05~1
-13 | Over frequency limit (slow) | `53` | Hz | 50.2~54
-14 | Over frequency limit trip time (slow) | `0.5` | s | 0.1~20
-15 | Under frequency limit | 46 | Hz | ~
-16 | Under frequency limit trip time | `0.1` | s | 0.05~1
-17 | Under frequency limit (slow) | `47` | Hz | 46~49.5
-18 | Under frequency limit trip time (slow) | `0.5` | s | 0.1~20
-19 | **Reconnect time** |
-20 | Long term reconnect time | `180` | s | 20~800
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **XXX**
-
-<details><summary>Details XXX</summary>
-<p>
-
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **CH_NA EEA-NE7–CH2020**
-
-<details><summary>Details CH_NA EEA-NE7–CH2020</summary>
-<p>
-
-Name | Value | Unit
---- | --- | ---
-**CH_NA EEA-NE7–CH2020** |  | -
-H/LVRT |  | -
-H/LFRT |  | -
-Islanding Detection (ID) |  | -
-Reconnection (RT) |  | -
-Ramp Rates(RR) |  | -
-Frequency Watt (FW) |  | -
-Specified Power Factor (SPF) |  | -
-Active Power Control (APC) |  | -
-Nominal Voltage (NV) | 230 | V
-Low Voltage 1 (LV1) | 184 | V
-LV1 Maximum Trip Time (MTT) | 1.5 | s
-High Voltage 1 (HV1) | 253 | V
-HV1 Maximum Trip Time (MTT) | 0.1 | s
-Low Voltage 2 (LV2) | 104 | V
-LV2 Maximum Trip Time (MTT) | 0.3 | S
-High Voltage 2 (HV2) | 276 | V
-HV2 Maximum Trip Time (MTT) | 0.05 | S
-Nominal Frequency | 50 | Hz
-Low Frequency 1 (LF1) | 47.5 | Hz
-LF1 Maximum Trip Time (MTT) | 0.1 | s
-High Frequency 1 (HF1) | 51 | Hz
-HF1 Maximum Trip time (MTT) | 0.1 | s
-ID Function Activated | 1 | 
-Reconnect Time (RT) | 60 | s
-Reconnect High Voltage (RHV) | 253 | V
-Reconnect Low Voltage (RLV) | 196 | V
-Reconnect High Frequency (RHF) | 50.1 | s
-Reconnect Low Frequency (RLF) | 47.5 | s
-Normal Ramp up Rate (RUR_NM) | 0.16 | Rated%/s
-Soft Start Ramp up Rate (RUR_SS) | 0.16 | Rated%/s
-FW Function Activated | 1 | 
-Start of Frequency Watt Droop (Fstart) | 50.2 | Hz
-FW Droop Slope (Kpower_Freq) | 40 | Pn%/Hz
-Recovery Ramp Rate (RRR) | 100 | Pn%/s
-SPF Function Activated | 0 | 
-Power Factor (PF) | 1 | -
-APC Function Activated | 1 | 
-Power Ramp Rate (PRR) | 100 | Pn%/s
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **NL_EN50438**
-
-<details><summary>Details NL_EN50438</summary>
-<p>
-
-Name | Value | Unit
---- | --- | ---
-**NL_EN50438** |  | -
-H/LVRT |  | -
-H/LFRT |  | -
-Islanding Detection (ID) |  | -
-Reconnection (RT) |  | -
-Ramp Rates(RR) |  | -
-Active Power Control (APC) |  | -
-Nominal Voltage (NV) | 230 | V
-Low Voltage 1 (LV1) | 184 | V
-LV1 Maximum Trip Time (MTT) | 1.6 | s
-High Voltage 1 (HV1) | 260 | V
-HV1 Maximum Trip Time (MTT) | 1.6 | s
-Nominal Frequency | 50 | Hz
-Low Frequency 1 (LF1) | 48 | Hz
-LF1 Maximum Trip Time (MTT) | 1.6 | s
-High Frequency 1 (HF1) | 51 | Hz
-HF1 Maximum Trip time (MTT) | 1.6 | s
-ID Function Activated | 1 | 
-Reconnect Time (RT) | 10 | s
-Reconnect High Voltage (RHV) | 253 | V
-Reconnect Low Voltage (RLV) | 184 | V
-Reconnect High Frequency (RHF) | 51 | s
-Reconnect Low Frequency (RLF) | 48 | s
-Normal Ramp up Rate (RUR_NM) | 50 | Rated%/s
-Soft Start Ramp up Rate (RUR_SS) | 10 | Rated%/s
-APC Function Activated | 1 | 
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **NF_EN_50549-1:2019**
-
-<details><summary>Details NF_EN_50549-1:2019</summary>
-<p>
-
-Name | Value | Unit
---- | --- | ---
-**NF_EN_50549-1:2019** |  | -
-H/LVRT |  | -
-H/LFRT |  | -
-Islanding Detection (ID) |  | -
-Reconnection (RT) |  | -
-Ramp Rates(RR) |  | -
-Frequency Watt (FW) |  | -
-Volt Watt (VW) |  | -
-Volt Var (VV) |  | -
-Specified Power Factor (SPF) |  | -
-Watt Power Factor (WPF) |  | -
-Active Power Control (APC) |  | -
-Reactive Power Control (RPC) |  | -
-Nominal Voltage (NV) | 230 | V
-Low Voltage 1 (LV1) | 195.5 | V
-LV1 Maximum Trip Time (MTT) | 1.5 | s
-High Voltage 1 (HV1) | 253 | V
-HV1 Maximum Trip Time (MTT) | 3 | s
-Low Voltage 2 (LV2) | 161 | V
-LV2 Maximum Trip Time (MTT) | 0.2 | S
-High Voltage 2 (HV2) | 264.5 | V
-HV2 Maximum Trip Time (MTT) | 0.2 | S
-High Voltage 3 (HV3) | 276 | V
-HV3 Maximum Trip Time (MTT) | 0.1 | S
-10mins Average High Voltage (AHV) | 253 | V
-Nominal Frequency | 50 | Hz
-Low Frequency 1 (LF1) | 48 | Hz
-LF1 Maximum Trip Time (MTT) | 2 | s
-High Frequency 1 (HF1) | 51 | Hz
-HF1 Maximum Trip time (MTT) | 2 | s
-Low Frequency 2 (LF2) | 47.5 | Hz
-LF2 Maximum Trip Time (MTT) | 0.05 | S
-High Frequency 2 (HF2) | 52 | Hz
-HF2 Maximum Trip time (MTT) | 0.05 | S
-ID Function Activated | 1 | 
-Reconnect Time (RT) | 60 | s
-Reconnect High Voltage (RHV) | 253 | V
-Reconnect Low Voltage (RLV) | 195.5 | V
-Reconnect High Frequency (RHF) | 50.2 | s
-Reconnect Low Frequency (RLF) | 49.5 | s
-Normal Ramp up Rate (RUR_NM) | 20 | Rated%/s
-Soft Start Ramp up Rate (RUR_SS) | 0.16 | Rated%/s
-FW Function Activated | 1 | 
-Start of Frequency Watt Droop (Fstart) | 50.2 | Hz
-FW Droop Slope (Kpower_Freq) | 40 | Pn%/Hz
-Recovery Ramp Rate (RRR) | 0.16 | Pn%/s
-FW Setting Time (Tr) | 0 | S
-VW Function Activated | 1 | 
-Start of Voltage Watt Droop (Vstart) | 253 | V
-End of Voltage Watt Droop (Vend) | 265 | V
-VW Droop Slope (Kpower_Volt) | 5.33 | Pn%/V
-VV Function Activated | 0 | 
-Voltage Set Point V1 | 213.9 | V
-Reactive Set Point Q1 | 30 | %Pn
-Voltage Set Point V2 | 223.1 | V
-Voltage Set Point V3 | 236.9 | V
-Voltage Set Point V4 | 246.1 | V
-Reactive Set Point Q4 | 30 | %Pn
-VV Setting Time (Tr) | 10 | s
-SPF Function Activated | 1 | 
-Power Factor (PF) | 0.95 | -
-WPF Function Activated | 0 | 
-Start of Power of WPF (Pstart) | 50 | %Pn
-Power Factor ar Rated Power (PFRP) | 0.95 | 
-APC Function Activated | 1 | 
-Power Ramp Rate (PRR) | 100 | Pn%/s
-RPC Function Activated | 0 | 
-Reactive Power (VAR) | 0 | -
-
-</p>
-</details>
-
-Save and generate new profile
-
-#### File Name: **CA_Rule21_240V**
-
-<details><summary>Details CA_Rule21_240V</summary>
-<p>
-
-Name | Value | Unit
---- | --- | ---
-**CA_Rule21_240V** |  | -
-H/LVRT |  | -
-H/LFRT |  | -
-Islanding Detection (ID) |  | -
-Reconnection (RT) |  | -
-Ramp Rates(RR) |  | -
-Frequency Watt (FW) |  | -
-Volt Watt (VW) |  | -
-Volt Var (VV) |  | -
-Specified Power Factor (SPF) |  | -
-Active Power Control (APC) |  | -
-Reactive Power Control (RPC) |  | -
-Nominal Voltage (NV) | 240 | V
-Low Voltage 1 (LV1) | 211.2 | V
-LV1 Maximum Trip Time (MTT) | 21 | s
-High Voltage 1 (HV1) | 264 | V
-HV1 Maximum Trip Time (MTT) | 13 | s
-Low Voltage 2 (LV2) | 168 | V
-LV2 Maximum Trip Time (MTT) | 11 | s
-High Voltage 2 (HV2) | 288 | V
-HV2 Maximum Trip Time (MTT) | 0.16 | s
-Low Voltage 3 (LV3) | 120 | V
-LV3 Maximum Trip Time (MTT) | 1.5 | s
-Momentary Cessition Low Voltage | 120 | V
-Momentary Cessition High Voltage | 264 | V
-Nominal Frequency | 60 | Hz
-Low Frequency 1 (LF1) | 58.5 | Hz
-LF1 Maximum Trip Time (MTT) | 300 | s
-High Frequency 1 (HF1) | 60.5 | Hz
-HF1 Maximum Trip time (MTT) | 300 | s
-Low Frequency 2 (LF2) | 57 | Hz
-LF2 Maximum Trip Time (MTT) | 0.16 | s
-High Frequency 2 (HF2) | 62 | 
-HF2 Maximum Trip Time (MTT) | 0.16 | s
-ID Function Activated | 1 | 
-Reconnect Time (RT) | 300 | s
-Reconnect High Voltage (RHV) | 264 | V
-Reconnect Low Voltage (RLV) | 211.2 | V
-Reconnect High Frequency (RHF) | 60.5 | s
-Reconnect Low Frequency (RLF) | 58.5 | s
-Normal Ramp up Rate (RUR_NM) | 100 | Rated%/s
-Soft Start Ramp up Rate (RUR_SS) | 2 | Rated%/s
-FW Function Activated | 1 | 
-Start of Frequency Watt Droop (Fstart) | 60.1 | Hz
-FW Droop Slope (Kpower_Freq) | 50 | Pn%/Hz
-Recovery Ramp Rate (RRR) | 2 | Rated%/s
-FW Settling Time (Tr) | 5 | s
-VW Function Activated | 0 | 
-Start of Voltage Watt Droop (Vstart) | 254.4 | V
-End of Voltage Watt Droop (Vend) | 259.2 | V
-VW Droop Slope (Kpower_Volt) | 20.83 | Pn%/V
-VV Function Activated | 1 | 
-Voltage Set Point V1 | 220.8 | V
-Reactive Set Point Q1 | 30 | %Pn
-Voltage Set Point V2 | 232.1 | V
-Voltage Set Point V3 | 247.9 | V
-Voltage Set Point V4 | 256.8 | V
-Reactive Set Point Q4 | 30 | %Pn
-VV Setting Time (Tr) | 5 | s
-SPF Function Activated | 0 | 
-Power Factor (PF) | 0.95 | Pn%/s
-APC Function Activated | 1 | 
-RPC Function Activated | 0 | 
-Reactive Power (VAR) | 0 | %Sn
-
-</p>
-</details>
-
-Save and generate new profile
 
 #### File Name: **AT_TOR_Erzeuger_default-test**
 
@@ -2568,50 +2144,130 @@ Reactive Power Set Point Q1 | 0 | %Sn
 </p>
 </details>
 
-Save and generate new profile
+#### File Name: **CA_Rule21_240V**
 
-#### File Name: **ES_RD1699**
-
-<details><summary>Details ES_RD1699</summary>
+<details><summary>Details CA_Rule21_240V</summary>
 <p>
 
 Name | Value | Unit
--- | -- | --
-**ES_RD1699** |   | -
-H/LVRT |   | -
-H/LFRT |   | -
-Islanding Detection (ID) |   | -
-Reconnection (RT) |   | -
-Ramp Rates (RR) |   | -
-Active Power Control (APC) |   | -
-Nominal Voltage (NV) | 230 | V
-Low Voltage 1 (LV1) | 195.5 | V
-LV1 Maximum Trip Time (MTT) | 1.2 | s
-High Voltage 1 (HV1) | 253 | V
-HV1 Maximum Trip Time (MTT) | 1.2 | s
-High Voltage 2 (HV2) | 264.5 | V
+--- | --- | ---
+**CA_Rule21_240V** |  | -
+H/LVRT |  | -
+H/LFRT |  | -
+Islanding Detection (ID) |  | -
+Reconnection (RT) |  | -
+Ramp Rates(RR) |  | -
+Frequency Watt (FW) |  | -
+Volt Watt (VW) |  | -
+Volt Var (VV) |  | -
+Specified Power Factor (SPF) |  | -
+Active Power Control (APC) |  | -
+Reactive Power Control (RPC) |  | -
+Nominal Voltage (NV) | 240 | V
+Low Voltage 1 (LV1) | 211.2 | V
+LV1 Maximum Trip Time (MTT) | 21 | s
+High Voltage 1 (HV1) | 264 | V
+HV1 Maximum Trip Time (MTT) | 13 | s
+Low Voltage 2 (LV2) | 168 | V
+LV2 Maximum Trip Time (MTT) | 11 | s
+High Voltage 2 (HV2) | 288 | V
 HV2 Maximum Trip Time (MTT) | 0.16 | s
-Nominal Frequency | 50 | Hz
-Low Frequency 1 (LF1) | 48 | Hz
-LF1 Maximum Trip Time (MTT) | 3.6 | s
-High Frequency 1 (HF1) | 50.5 | Hz
-HF1 Maximum Trip time (MTT) | 0.4 | s
-ID Function Activated | 1 |  
-Reconnect Time (RT) | 180 | s
-Reconnect High Voltage (RHV) | 253 | V
-Reconnect Low Voltage (RLV) | 195.5 | V
-Reconnect High Frequency (RHF) | 50.4 | Hz
-Reconnect Low Frequency (RLF) | 48 | Hz
-Short Interruption Reconnect Time (SRT) | 5 | s
-Short Interruption Time (SIT) | 3 | s
-Normal Ramp up Rate (RUR_NM) | 20 | Rated%/s
-Soft Start Ramp up Rate (RUR_SS) | 10 | Rated%/s
-APC Function Activated | 1 |  
+Low Voltage 3 (LV3) | 120 | V
+LV3 Maximum Trip Time (MTT) | 1.5 | s
+Momentary Cessition Low Voltage | 120 | V
+Momentary Cessition High Voltage | 264 | V
+Nominal Frequency | 60 | Hz
+Low Frequency 1 (LF1) | 58.5 | Hz
+LF1 Maximum Trip Time (MTT) | 300 | s
+High Frequency 1 (HF1) | 60.5 | Hz
+HF1 Maximum Trip time (MTT) | 300 | s
+Low Frequency 2 (LF2) | 57 | Hz
+LF2 Maximum Trip Time (MTT) | 0.16 | s
+High Frequency 2 (HF2) | 62 | 
+HF2 Maximum Trip Time (MTT) | 0.16 | s
+ID Function Activated | 1 | 
+Reconnect Time (RT) | 300 | s
+Reconnect High Voltage (RHV) | 264 | V
+Reconnect Low Voltage (RLV) | 211.2 | V
+Reconnect High Frequency (RHF) | 60.5 | s
+Reconnect Low Frequency (RLF) | 58.5 | s
+Normal Ramp up Rate (RUR_NM) | 100 | Rated%/s
+Soft Start Ramp up Rate (RUR_SS) | 2 | Rated%/s
+FW Function Activated | 1 | 
+Start of Frequency Watt Droop (Fstart) | 60.1 | Hz
+FW Droop Slope (Kpower_Freq) | 50 | Pn%/Hz
+Recovery Ramp Rate (RRR) | 2 | Rated%/s
+FW Settling Time (Tr) | 5 | s
+VW Function Activated | 0 | 
+Start of Voltage Watt Droop (Vstart) | 254.4 | V
+End of Voltage Watt Droop (Vend) | 259.2 | V
+VW Droop Slope (Kpower_Volt) | 20.83 | Pn%/V
+VV Function Activated | 1 | 
+Voltage Set Point V1 | 220.8 | V
+Reactive Set Point Q1 | 30 | %Pn
+Voltage Set Point V2 | 232.1 | V
+Voltage Set Point V3 | 247.9 | V
+Voltage Set Point V4 | 256.8 | V
+Reactive Set Point Q4 | 30 | %Pn
+VV Setting Time (Tr) | 5 | s
+SPF Function Activated | 0 | 
+Power Factor (PF) | 0.95 | Pn%/s
+APC Function Activated | 1 | 
+RPC Function Activated | 0 | 
+Reactive Power (VAR) | 0 | %Sn
 
 </p>
 </details>
 
-Save and generate new profile
+#### File Name: **CH_NA EEA-NE7–CH2020**
+
+<details><summary>Details CH_NA EEA-NE7–CH2020</summary>
+<p>
+
+Name | Value | Unit
+--- | --- | ---
+**CH_NA EEA-NE7–CH2020** |  | -
+H/LVRT |  | -
+H/LFRT |  | -
+Islanding Detection (ID) |  | -
+Reconnection (RT) |  | -
+Ramp Rates(RR) |  | -
+Frequency Watt (FW) |  | -
+Specified Power Factor (SPF) |  | -
+Active Power Control (APC) |  | -
+Nominal Voltage (NV) | 230 | V
+Low Voltage 1 (LV1) | 184 | V
+LV1 Maximum Trip Time (MTT) | 1.5 | s
+High Voltage 1 (HV1) | 253 | V
+HV1 Maximum Trip Time (MTT) | 0.1 | s
+Low Voltage 2 (LV2) | 104 | V
+LV2 Maximum Trip Time (MTT) | 0.3 | S
+High Voltage 2 (HV2) | 276 | V
+HV2 Maximum Trip Time (MTT) | 0.05 | S
+Nominal Frequency | 50 | Hz
+Low Frequency 1 (LF1) | 47.5 | Hz
+LF1 Maximum Trip Time (MTT) | 0.1 | s
+High Frequency 1 (HF1) | 51 | Hz
+HF1 Maximum Trip time (MTT) | 0.1 | s
+ID Function Activated | 1 | 
+Reconnect Time (RT) | 60 | s
+Reconnect High Voltage (RHV) | 253 | V
+Reconnect Low Voltage (RLV) | 196 | V
+Reconnect High Frequency (RHF) | 50.1 | s
+Reconnect Low Frequency (RLF) | 47.5 | s
+Normal Ramp up Rate (RUR_NM) | 0.16 | Rated%/s
+Soft Start Ramp up Rate (RUR_SS) | 0.16 | Rated%/s
+FW Function Activated | 1 | 
+Start of Frequency Watt Droop (Fstart) | 50.2 | Hz
+FW Droop Slope (Kpower_Freq) | 40 | Pn%/Hz
+Recovery Ramp Rate (RRR) | 100 | Pn%/s
+SPF Function Activated | 0 | 
+Power Factor (PF) | 1 | -
+APC Function Activated | 1 | 
+Power Ramp Rate (PRR) | 100 | Pn%/s
+
+</p>
+</details>
 
 #### File Name: **CN_NBT32004_2018**
 
@@ -2667,8 +2323,350 @@ Power Ramp Rate (PRR) | 100 | Pn%/s
 </p>
 </details>
 
-Save and generate new profile
+#### File Name: **DE_VDE4105_2011**
 
+<details><summary>Details VDE_4105_2011</summary>
+<p>
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **DE_VDE4105_2011** (?) |
+2 | **H/LVRT** (?) |
+3 | Nominal Voltage (NV) | 230 | V | ~
+4 | Low Voltage 1 (LV1) | `184` | V | 170~184
+5 | LV1 Maximum Trip Time (MTT) | 0.1 | s | ~
+6 | High Voltage 1 (HV1) | `264.5` | V | 264.5~270
+7 | HV1 Maximum Trip Time (MTT) | 0.1 | s | ~
+8 | 10 mins Average High Voltage (AHV) | `253` | V | 253~260
+9 | **H/LFRT** (?) |
+10 | Nominal Frequency | 50 | Hz | ~
+11 | Low Frequency 1 (LF1) | `47.5` | Hz | 47~49.5
+12 | LF1 Maximum Trip Time (MTT) | 0.1 | s | ~
+13 | High Frequency 1 (HF1) | `51.5` | Hz | 50.5~53.5
+14 | HF1 Maximum Trip Time (MTT) | 0.1 | s | ~
+15 | **Islanding Detection** (?) |
+16 | ID Function Activated | `1` |  | 0~1
+17 | **Reconnection (RT)** (?) |
+18 | Reconnect Time (RT) | `65` | s | 10~300
+19 | Reconnect High Voltage (RHV) | `264.5` | V | 253~264.5
+20 | Reconnect Low Voltage (RLV) | `184` | V | 182~210
+21 | Reconnect High Frequency (RHF) | `51.5` | V | 50.5~52
+22 | Reconnect Low Frequency (RLF) | `47.5` | V | 47~49.5
+23 | Short Interruption Reconnect Time (SRT) | 8 | s | ~
+24 | Short Interruption Time (SIT) | 3 | s | ~
+25 | **Ramp Rates (RR)** |
+26 | Normal Ramp up Rate (RUR_NM) | `20` | Rated%/s | 10~100
+27 | Soft Start Ramp up Rate (RUR_SS) | `10` | Rated%/s | 0.1~20
+28 | **Active Power Control (APC)** (?) |
+29 | APC Function Activated | `1` |  | 0~1
+
+</p>
+</details>
+
+#### File Name: **DE_VDE4105_2018**
+
+<details><summary>Details DE_VDE4105_2018</summary>
+<p>
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **DE_VDE4105_2018** (?) |
+2 | **H/LVRT** (?) |
+3 | Nominal Voltage (NV) | 230 | V | ~
+4 | Low Voltage 1 (LV1) | `184` | V | 160~195.5
+5 | LV1 Maximum Trip Time (MTT) | 3 | s | 3~3
+6 | High Voltage 1 (HV1) | `287.5` | V | 270~287.5
+7 | HV1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
+8 | Low Voltage 2 (LV2) | `103.5` | V | 100~150
+9 | LV2 Maximum Trip Time (MTT) | 0.3 | s | 0.3~0.3
+10 | 10 mins Average High Voltage (AHV) | `253` | V | 250~270
+11 | **H/LFRT** (?) |
+12 | Nominal Frequency | 50 | Hz | ~
+13 | Low Frequency 1 (LF1) | `47.5` | Hz | 47.5~49.9
+14 | LF1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
+15 | High Frequency 1 (HF1) | `51.5` | Hz | 50.1~51.5
+16 | HF1 Maximum Trip Time (MTT) | 0.1 | s | 0.1~0.1
+17 | **Islanding Detection** (?) |
+18 | ID Function Activated | `1` |  | 0~1
+19 | **Reconnection (RT)** (?) |
+20 | Reconnect Time (RT) | `60` | s | 10~300
+21 | Reconnect High Voltage (RHV) | `253` | V | 240~253
+22 | Reconnect Low Voltage (RLV) | `195.5` | V | 195.5~210
+23 | Reconnect High Frequency (RHF) | `50.1` | s | 50.1~50.9
+24 | Reconnect Low Frequency (RLF) | `47.5` | s | 47.5~49.9
+25 | **Ramp Rates (RR)** |
+26 | Normal Ramp up Rate (RUR_NM) | `20` | Rated%/s | 5~100
+27 | Soft Start Ramp up Rate (RUR_SS) | `0.16` | Rated%/s | 0.1~10
+28 | **Frequency Watt (FW)** (?) |
+29 | FW Function Activated | `1` |  | 0~1
+30 | Start of Frequency Watt Droop (Fstart) | `50.2` | Hz | 50.2~52
+31 | FW Droop Slope (Kpower_Freq) | `40` | Pn%/Hz | 16.7~100
+32 | Recovery Ramp Rate (RRR) | `0.16` | Pn%/s | 0.1~50
+33 | Recovery High Frequency (RVHF) | `50.2` | Hz | 50.1~52
+34 | Recovery Low Frequency (RVLF) | `49.8` | Hz | 49~49.9
+35 | **Active Power Control (APC)** (?) |
+36 | APC Function Activated | `1` |  | 0~1
+37 | Power Ramp Rate (PRR) | `100` | Pn%/s | 0.33~100
+38 | **Volt Var (VV)** (?) |
+39 | VV Function Activated | `0` |  | 0~1
+40 | Voltage Set Point V1 | 213.9 | V | ~
+41 | Reactive Set Point Q1 | `30` | %Pn | 0~100
+42 | Voltage Set Point V2 | 223.1 | V | ~
+43 | Voltage Set Point V3 | 236.9 | V | ~
+44 | Voltage Set Point V4 | 246.1 | V | ~
+41 | Reactive Set Point Q4 | `30` | %Pn | 0~100
+46 | **Specified Power Factor (SPF)** (?) |
+47 | SPF Function Activated | `0` |  | 0~1
+48 | Power Factor (PF) | `v` `0.95` |  | 0.9~1
+49 | **Watt Power Factor (WPF)** (?) |
+50 | WPF Function Activated | `0` |  | 0~1
+51 | Start of Power of WPF (Pstart) | 50 | %Pn | ~
+52 | Power Factor ar Rated Power (RFRP) | `0.95` |  | 0.8~1
+53 | **Reactive Power Control (RPC)** (?) |
+54 | RPC Function Activated | `0` |  | 0~1
+55 | Reactive Power (VAR) | `v` `0` | %Sn | 0~50
+
+</p>
+</details>
+
+#### File Name: **ES_RD1699**
+
+<details><summary>Details ES_RD1699</summary>
+<p>
+
+Name | Value | Unit
+-- | -- | --
+**ES_RD1699** |   | -
+H/LVRT |   | -
+H/LFRT |   | -
+Islanding Detection (ID) |   | -
+Reconnection (RT) |   | -
+Ramp Rates (RR) |   | -
+Active Power Control (APC) |   | -
+Nominal Voltage (NV) | 230 | V
+Low Voltage 1 (LV1) | 195.5 | V
+LV1 Maximum Trip Time (MTT) | 1.2 | s
+High Voltage 1 (HV1) | 253 | V
+HV1 Maximum Trip Time (MTT) | 1.2 | s
+High Voltage 2 (HV2) | 264.5 | V
+HV2 Maximum Trip Time (MTT) | 0.16 | s
+Nominal Frequency | 50 | Hz
+Low Frequency 1 (LF1) | 48 | Hz
+LF1 Maximum Trip Time (MTT) | 3.6 | s
+High Frequency 1 (HF1) | 50.5 | Hz
+HF1 Maximum Trip time (MTT) | 0.4 | s
+ID Function Activated | 1 |  
+Reconnect Time (RT) | 180 | s
+Reconnect High Voltage (RHV) | 253 | V
+Reconnect Low Voltage (RLV) | 195.5 | V
+Reconnect High Frequency (RHF) | 50.4 | Hz
+Reconnect Low Frequency (RLF) | 48 | Hz
+Short Interruption Reconnect Time (SRT) | 5 | s
+Short Interruption Time (SIT) | 3 | s
+Normal Ramp up Rate (RUR_NM) | 20 | Rated%/s
+Soft Start Ramp up Rate (RUR_SS) | 10 | Rated%/s
+APC Function Activated | 1 |  
+
+</p>
+</details>
+
+#### File Name: **NF_EN_50549-1:2019**
+
+<details><summary>Details NF_EN_50549-1:2019</summary>
+<p>
+
+Name | Value | Unit
+--- | --- | ---
+**NF_EN_50549-1:2019** |  | -
+H/LVRT |  | -
+H/LFRT |  | -
+Islanding Detection (ID) |  | -
+Reconnection (RT) |  | -
+Ramp Rates(RR) |  | -
+Frequency Watt (FW) |  | -
+Volt Watt (VW) |  | -
+Volt Var (VV) |  | -
+Specified Power Factor (SPF) |  | -
+Watt Power Factor (WPF) |  | -
+Active Power Control (APC) |  | -
+Reactive Power Control (RPC) |  | -
+Nominal Voltage (NV) | 230 | V
+Low Voltage 1 (LV1) | 195.5 | V
+LV1 Maximum Trip Time (MTT) | 1.5 | s
+High Voltage 1 (HV1) | 253 | V
+HV1 Maximum Trip Time (MTT) | 3 | s
+Low Voltage 2 (LV2) | 161 | V
+LV2 Maximum Trip Time (MTT) | 0.2 | S
+High Voltage 2 (HV2) | 264.5 | V
+HV2 Maximum Trip Time (MTT) | 0.2 | S
+High Voltage 3 (HV3) | 276 | V
+HV3 Maximum Trip Time (MTT) | 0.1 | S
+10mins Average High Voltage (AHV) | 253 | V
+Nominal Frequency | 50 | Hz
+Low Frequency 1 (LF1) | 48 | Hz
+LF1 Maximum Trip Time (MTT) | 2 | s
+High Frequency 1 (HF1) | 51 | Hz
+HF1 Maximum Trip time (MTT) | 2 | s
+Low Frequency 2 (LF2) | 47.5 | Hz
+LF2 Maximum Trip Time (MTT) | 0.05 | S
+High Frequency 2 (HF2) | 52 | Hz
+HF2 Maximum Trip time (MTT) | 0.05 | S
+ID Function Activated | 1 | 
+Reconnect Time (RT) | 60 | s
+Reconnect High Voltage (RHV) | 253 | V
+Reconnect Low Voltage (RLV) | 195.5 | V
+Reconnect High Frequency (RHF) | 50.2 | s
+Reconnect Low Frequency (RLF) | 49.5 | s
+Normal Ramp up Rate (RUR_NM) | 20 | Rated%/s
+Soft Start Ramp up Rate (RUR_SS) | 0.16 | Rated%/s
+FW Function Activated | 1 | 
+Start of Frequency Watt Droop (Fstart) | 50.2 | Hz
+FW Droop Slope (Kpower_Freq) | 40 | Pn%/Hz
+Recovery Ramp Rate (RRR) | 0.16 | Pn%/s
+FW Setting Time (Tr) | 0 | S
+VW Function Activated | 1 | 
+Start of Voltage Watt Droop (Vstart) | 253 | V
+End of Voltage Watt Droop (Vend) | 265 | V
+VW Droop Slope (Kpower_Volt) | 5.33 | Pn%/V
+VV Function Activated | 0 | 
+Voltage Set Point V1 | 213.9 | V
+Reactive Set Point Q1 | 30 | %Pn
+Voltage Set Point V2 | 223.1 | V
+Voltage Set Point V3 | 236.9 | V
+Voltage Set Point V4 | 246.1 | V
+Reactive Set Point Q4 | 30 | %Pn
+VV Setting Time (Tr) | 10 | s
+SPF Function Activated | 1 | 
+Power Factor (PF) | 0.95 | -
+WPF Function Activated | 0 | 
+Start of Power of WPF (Pstart) | 50 | %Pn
+Power Factor ar Rated Power (PFRP) | 0.95 | 
+APC Function Activated | 1 | 
+Power Ramp Rate (PRR) | 100 | Pn%/s
+RPC Function Activated | 0 | 
+Reactive Power (VAR) | 0 | -
+
+</p>
+</details>
+
+#### File Name: **NL_EN50438**
+
+<details><summary>Details NL_EN50438</summary>
+<p>
+
+Name | Value | Unit
+--- | --- | ---
+**NL_EN50438** |  | -
+H/LVRT |  | -
+H/LFRT |  | -
+Islanding Detection (ID) |  | -
+Reconnection (RT) |  | -
+Ramp Rates(RR) |  | -
+Active Power Control (APC) |  | -
+Nominal Voltage (NV) | 230 | V
+Low Voltage 1 (LV1) | 184 | V
+LV1 Maximum Trip Time (MTT) | 1.6 | s
+High Voltage 1 (HV1) | 260 | V
+HV1 Maximum Trip Time (MTT) | 1.6 | s
+Nominal Frequency | 50 | Hz
+Low Frequency 1 (LF1) | 48 | Hz
+LF1 Maximum Trip Time (MTT) | 1.6 | s
+High Frequency 1 (HF1) | 51 | Hz
+HF1 Maximum Trip time (MTT) | 1.6 | s
+ID Function Activated | 1 | 
+Reconnect Time (RT) | 10 | s
+Reconnect High Voltage (RHV) | 253 | V
+Reconnect Low Voltage (RLV) | 184 | V
+Reconnect High Frequency (RHF) | 51 | s
+Reconnect Low Frequency (RLF) | 48 | s
+Normal Ramp up Rate (RUR_NM) | 50 | Rated%/s
+Soft Start Ramp up Rate (RUR_SS) | 10 | Rated%/s
+APC Function Activated | 1 | 
+
+</p>
+</details>
+
+#### File Name: **AT-OVE-E-8001**
+
+<details><summary>AT-OVE-E-8001</summary>
+<p>
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **Voltage limits and trip time** |
+2 | Over voltage limit | 264.5 | V | ~
+3 | Under voltage limit | 184 | V | ~
+4 | Average over voltage | `253.11` | V | 253~264.5
+5 | **Frequency limits and trip time** |
+6 | Over frequency limit | 51.5 | Hz | ~
+7 | Under frequency limit | 47.5 | Hz | ~
+8 | **Reconnect time** |
+9 | Short term reconnect time | `8` | s | 5~10
+10 | Long term reconnect time | `65` | s | 60~300
+
+</p>
+</details>
+
+#### File Name: **Germany_VDE4105**
+
+<details><summary>Details Germany_VDE4105</summary>
+<p>
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **Voltage limits and trip time** |
+2 | Over voltage limit | 264.5 | V | ~
+3 | Under voltage limit | 184 | V | ~
+4 | Average over voltage | `253` | V | 253~260
+5 | **Frequency limits and trip time** |
+6 | Over frequency limit | 51.5 | Hz | ~
+7 | Under frequency limit | 47.5 | Hz | ~
+8 | **Reconnect time** |
+9 | Short term reconnect time | `8` | s | 5~10
+10 | Long term reconnect time | `65` | s | 60~300
+
+</p>
+</details>
+
+#### File Name: **LN_50Hz**
+
+<details><summary>Details LN_50Hz</summary>
+<p>
+
+SN | Name | Value | Unit | Range
+--- | --- | --- | --- | ---
+1 | **Voltage limits and trip time** |
+2 | Over voltage limit | 280 | V | ~
+3 | Over voltage limit trip time | 0.1 | s | ~
+4 | Over voltage limit (slow) | `255` | V | 240~270
+5 | Over voltage limit trip time (slow) | `0.5` | s | 0.1~20
+6 | Under voltage limit | 110 | V | ~
+7 | Under voltage limit trip time | 0.1 | s | ~
+8 | Under voltage limit (slow) | `170` | V | 170~220
+9 | Under voltage limit trip time (slow) | `0.5` | s | 0.1~20
+10 | **Frequency limits and trip time** |
+11 | Over frequency limit | 54 | Hz | ~
+12 | Over frequency limit trip time | `0.1` | s | 0.05~1
+13 | Over frequency limit (slow) | `53` | Hz | 50.2~54
+14 | Over frequency limit trip time (slow) | `0.5` | s | 0.1~20
+15 | Under frequency limit | 46 | Hz | ~
+16 | Under frequency limit trip time | `0.1` | s | 0.05~1
+17 | Under frequency limit (slow) | `47` | Hz | 46~49.5
+18 | Under frequency limit trip time (slow) | `0.5` | s | 0.1~20
+19 | **Reconnect time** |
+20 | Long term reconnect time | `180` | s | 20~800
+
+</p>
+</details>
+
+#### File Name: **XXX**
+
+<details><summary>Details XXX</summary>
+<p>
+
+
+</p>
+</details>
 
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
