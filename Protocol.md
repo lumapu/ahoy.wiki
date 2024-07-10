@@ -1234,14 +1234,14 @@ Also "Uptime" in der Zeile 8001 mit 1:36:xx kann nicht sein.
 Es ist die Uhrzeit zu der das Event / der Alarm aufgetreten ist.
 Hier sind alle Zeiten am selben Tag mit AM angegeben.
 
-W1 = WCode
+* W1 = WCode
      Bit 14 und Bit 15 ergeben den RunCode[0] und RunCode[1]
      Bit 12 und Bit 13 ergeben AM und PM für AlarmStartTime und AlarmEndTime
-W2 = WNum/WarnSerNub
-W3 = AlarmStartTime
-W4 = AlarmEndTime
-W5 = AlarmData1
-W6 = AlarmData2
+* W2 = WNum/WarnSerNub
+* W3 = AlarmStartTime
+* W4 = AlarmEndTime
+* W5 = AlarmData1
+* W6 = AlarmData2
 
 b) Welches Wort/Byte (W1 bis W6/B1 bis B12) soll Bitte der Alarmcode 
 sein?
