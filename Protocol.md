@@ -1235,8 +1235,8 @@ Es ist die Uhrzeit zu der das Event / der Alarm aufgetreten ist.
 Hier sind alle Zeiten am selben Tag mit AM angegeben.
 
 * W1 = WCode
-     Bit 14 und Bit 15 ergeben den RunCode[0] und RunCode[1]
-     Bit 12 und Bit 13 ergeben AM und PM für AlarmStartTime und AlarmEndTime
+  * Bit 14 und Bit 15 ergeben den RunCode[0] und RunCode[1]
+  * Bit 12 und Bit 13 ergeben AM und PM für AlarmStartTime und AlarmEndTime
 * W2 = WNum/WarnSerNub
 * W3 = AlarmStartTime
 * W4 = AlarmEndTime
