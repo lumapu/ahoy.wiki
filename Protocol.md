@@ -1038,6 +1038,89 @@ Die Funktion UsartNrf3_Process_DevRunReality() ist etwas komplexer, je nach Inve
 * Inverter_Pro
 * >= Inverter_Pro
 
+```wavedrom
+{reg: [
+    {bits: 1, name: '(0x7e)',        attr: '(SOF)',       type: 1},
+    {bits: 1, name: '0x15',          attr: 'MID',         type: 2},
+    {bits: 4, name: '0x12 34 56 78', attr: 'TargetAddr#', type: 4},
+    {bits: 4, name: '0x98 76 54 32', attr: 'SourceAddr#', type: 6},
+    {bits: 1, name: '0x80',          attr: 'Idx',         type: 5},
+    {bits: 2, name: '0x0b 00',       attr: '?',           type: 2},
+    {bits: 4, name: '0x65 72 06 B8', attr: 'TimeStamp',   type: 3},
+    {bits: 2, name: '0x00 00',       attr: 'Gap',         type: 3},
+    {bits: 2, name: '0x00 00',       attr: 'Seq?',        type: 3},
+    {bits: 4, name: '0x00 00 00 00', attr: 'Password',    type: 3},
+    {bits: 2, name: '0xC9 72',       attr: 'CRC16',       type: 1},
+    {bits: 1, name: '0x07',          attr: 'CRC8',        type: 1},
+    {bits: 1, name: '(0x7f)',        attr: '(EOF)',       type: 1},
+], config: {vflip: true, hspace: (27*40)}}
+```
+
+```wavedrom
+{reg: [
+    {bits: 1, name: '(0x7e)',        attr: '(SOF)',       type: 1},
+    {bits: 1, name: '0x95',          attr: 'MID',         type: 2},
+    {bits: 4, name: '0x12 34 56 78', attr: ['TargetAddr#', 'Inverter Serial#'], type: 4},
+    {bits: 4, name: '0x98 76 54 32', attr: ['SourceAddr#', 'DTU Serial#'], type: 6},
+    {bits: 1, name: '0x01',          attr: 'Idx',         type: 5},
+    {bits: 2, name: '0x00 01',       attr: '??',          type: 2},
+    {bits: 2, name: '0x01 4c',       attr: ['PV1.u', '[0.1V]', '33.2V'],       type: 3},
+    {bits: 2, name: '0x03 bd',       attr: ['PV1.i', '[0.01A]', '9.75A'],       type: 3},
+    {bits: 2, name: '0x0c 46',       attr: ['PV1.p', '[0.1W]', '317.2W'],       type: 3},
+    {bits: 2, name: '0x00 b5',       attr: ['PV2.u', '[0.1V]', '18.1V'],       type: 3},
+    {bits: 2, name: '0x00 03',       attr: ['PV2.i', '[0.01A]', '0.03A'],       type: 3},
+    {bits: 2, name: '0x00 05',       attr: ['PV2.p', '[0.1W]', '0.5W'],       type: 3},
+    {bits: 1, name: '0x07',          attr: 'CRC8',        type: 1},
+    {bits: 1, name: '(0x7f)',        attr: '(EOF)',       type: 1},
+], config: {bits: 27, lanes: 1, compact: false, vflip: true, hflip: true, hspace: (27*40)}}
+```
+
+```wavedrom
+{reg: [
+    {bits: 1, name: '(0x7e)',        attr: '(SOF)',       type: 1},
+    {bits: 1, name: '0x95',          attr: 'MID',         type: 2},
+    {bits: 4, name: '0x12 34 56 78', attr: ['TargetAddr#', 'Inverter Serial#'], type: 4},
+    {bits: 4, name: '0x98 76 54 32', attr: ['SourceAddr#', 'DTU Serial#'], type: 6},
+    {bits: 1, name: '0x01',          attr: 'Idx',         type: 5},
+    {bits: 2, name: '0x00 01',       attr: '??',          type: 2},
+    {bits: 2, name: '0x01 4c',       attr: ['PV1.u', '[0.1V]', '33.2V'],       type: 3},
+    {bits: 2, name: '0x03 bd',       attr: ['PV1.i', '[0.01A]', '9.75A'],       type: 3},
+    {bits: 2, name: '0x0c 46',       attr: ['PV1.p', '[0.1W]', '317.2W'],       type: 3},
+    {bits: 2, name: '0x00 b5',       attr: ['PV2.u', '[0.1V]', '18.1V'],       type: 3},
+    {bits: 2, name: '0x00 03',       attr: ['PV2.i', '[0.01A]', '0.03A'],       type: 3},
+    {bits: 2, name: '0x00 05',       attr: ['PV2.p', '[0.1W]', '0.5W'],       type: 3},
+    {bits: 1, name: '0x07',          attr: 'CRC8',        type: 1},
+    {bits: 1, name: '(0x7f)',        attr: '(EOF)',       type: 1},
+    {bits: 1, name: '(0x7e)',        attr: '(SOF)',       type: 1},
+    {bits: 1, name: '0x95',          attr: 'MID',         type: 2},
+    {bits: 4, name: '0x12 34 56 78', attr: ['TargetAddr#', 'Inverter Serial#'], type: 4},
+    {bits: 4, name: '0x98 76 54 32', attr: ['SourceAddr#', 'DTU Serial#'], type: 6},
+    {bits: 1, name: '0x02',          attr: 'Idx',         type: 5},
+    {bits: 2, name: '0x28 23',       attr: '??',          type: 2},
+    {bits: 2, name: '0x00 00',       attr: '',            type: 3},
+    {bits: 2, name: '0x24 44',       attr: '',            type: 3},
+    {bits: 2, name: '0x00 3c',       attr: '',            type: 3},
+    {bits: 2, name: '0x09 0f',       attr: ['AC.u', '[0.1V]', '231.9V'],        type: 3},
+    {bits: 2, name: '0x13 88',       attr: ['AC.f', '[0.01Hz]', '50.00Hz'],        type: 3},
+    {bits: 2, name: '0x0B d5',       attr: ['AC.p', '[0.1W]', '302.9W'],        type: 3},
+    {bits: 1, name: '0x07',          attr: 'CRC8',        type: 1},
+    {bits: 1, name: '(0x7f)',        attr: '(EOF)',       type: 1},
+    {bits: 1, name: '(0x7e)',        attr: '(SOF)',       type: 1},
+    {bits: 1, name: '0x95',          attr: 'MID',         type: 2},
+    {bits: 4, name: '0x12 34 56 78', attr: ['TargetAddr#', 'Inverter Serial#'], type: 4},
+    {bits: 4, name: '0x98 76 54 32', attr: ['SourceAddr#', 'DTU Serial#'], type: 6},
+    {bits: 1, name: '0x83',          attr: 'Idx',         type: 5},
+    {bits: 2, name: '0x00 03',       attr: '?',           type: 2},
+    {bits: 2, name: '0x00 83',       attr: '?',           type: 3},
+    {bits: 2, name: '0x03 e8',       attr: '?',           type: 3},
+    {bits: 2, name: '0x00 b2',       attr: '?',           type: 3},
+    {bits: 2, name: '0x00 0a',       attr: '?',           type: 3},
+    {bits: 2, name: '0xfd 26',       attr: 'CRC16',       type: 1},
+    {bits: 1, name: '0x1e',          attr: 'CRC8',        type: 1},
+    {bits: 1, name: '(0x7f)',        attr: '(EOF)',       type: 1},
+    {bits: 2, name: '',              attr: ''},
+], config: {bits: (3*27), lanes: 3, compact: false, vflip: true, hflip: true, hspace: (27*40)}}
+```
 
 #### RealTimeRunData_Reality | 0x0C
 
