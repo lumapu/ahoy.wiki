@@ -41,4 +41,21 @@ Modifications for logging
 ![32_front_mod](https://github.com/user-attachments/assets/d8477817-c2d1-4cfb-a5d6-e29c543b4e62)
 
 ### Hoymiles DTU-Pro-S
-<coming soon>
+PCB / front
+
+![10_front](https://github.com/user-attachments/assets/746844a8-c2a9-4294-98ac-2570ed55cada)
+
+PCB / backside
+
+![20_rear](https://github.com/user-attachments/assets/2355906e-6583-49dc-91f9-d5b5a6f97bd0)
+![21_rear_detail](https://github.com/user-attachments/assets/195a1ede-57af-46b3-b1b4-de92a7781151)
+
+Modifications for logging
+
+![30_mod_rear](https://github.com/user-attachments/assets/d6135f78-0584-4fca-a9a0-d893c9d1258e)
+![31_mod_front](https://github.com/user-attachments/assets/f70f70fc-ce5d-443d-910f-e78668531879)
+![32_mod_converter](https://github.com/user-attachments/assets/5a5d1f1c-7618-40aa-b4cd-ded8f4ae236a)
+
+Sources
+- https://discord.com/channels/984173303147155506/993500210271629393/1042032120983466024
+- https://github.com/tbnobody/OpenDTU/issues/1650#issuecomment-1900330064
