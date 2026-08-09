@@ -2767,7 +2767,7 @@ SN | Name | Value | Unit | Range
 </p>
 </details>
 
-### Wie wird das Firmware Update (FW_UPDATE) (0x0F) / (0x8F) verwendet
+## Wie wird das Firmware Update (FW_UPDATE) (0x0F) / (0x8F) verwendet
 
 Jede Firmware‑Zeile wird in bis zu drei Frames segmentiert.  
 Für jeden Frame wird der Kommando‑Identifier **FW_UPDATE (0x0F)** verwendet.  
