@@ -2799,9 +2799,9 @@ Alle starten mit :060000111   dann:
 | 0   | 3     | 5           | 0   | 0 | 0 | 0    | 2779 / 1.1.5       | 04  | 1361  | HMT 4T |
 | 0   | 3     | 3           | 0   | 0 | 0 | 0    | 27F3 / 1.2.27      | 8C  |       | HMT 6T |
 | 2   | 1     | 6           | 0   | 0 | 0 | 0    | 28A0 / 1.0.4       | F9  | 1520  | MIT‑5000 (F280034) |
+
 DSP:  0-> TMS320F280034   ;  1 -> TMS320F280025
 Versionsnummer: Hex -> Dezimal
-
 
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
