@@ -2783,6 +2783,26 @@ Bekannte Fehler‑Responses (UART):
 - 00 … 05 02 6B  
 - 00 … 06 03 2B
 
+Auswertung erste Zeile Firmware Hex Files:
+Alle starten mit :060000111   dann:
+|  ?  | Phase | Input-Type | DSP | ? | ? | MI/B | Version (hex/dec) | CRC | Serial | Info |
+|-----|-------|-------------|-----|---|---|------|--------------------|-----|-------|------|
+| 0   | 1     | 0           | 0   | 0 | 0 | 0    | 2721 / 1.0.17      | 81  |       | HM 1T |
+| 0   | 1     | 0           | 0   | 0 | 0 | 0    | 4E22 / 2.0.2       | 59  |       | HMS 1T MI |
+| 0   | 1     | 0           | 0   | 0 | 0 | 1    | 4E20 / 2.0.0       | 5A  |       | HMS 1T B |
+| 0   | 1     | 1           | 0   | 0 | 0 | 0    | 2776 / 1.1.2       | 2B  |       | HM 2T |
+| 0   | 1     | 1           | 1   | 0 | 0 | 1    | 2845 / 1.3.9       | 4A  |       | HMS 2T |
+| 0   | 1     | 2           | 0   | 0 | 0 | 0    | 2777 / 1.1.3       | 29  |       | HM 4T |
+| 0   | 1     | 2           | 1   | 0 | 0 | 0    | 272B / 1.0.27      | 65  |       | HMS 4T |
+| 0   | 1     | 2           | 3   | 0 | 0 | 1    | 283D / 1.3.1       | 31  | 1162  | HMS 4T MI (F280034) |
+| 0   | 1     | 2           | 1   | 1 | 0 | 1    | 4E25 / 2.0.5       | 31  | 1166  | HMS 4T 2000C_B |
+| 0   | 3     | 5           | 0   | 0 | 0 | 0    | 2779 / 1.1.5       | 04  | 1361  | HMT 4T |
+| 0   | 3     | 3           | 0   | 0 | 0 | 0    | 27F3 / 1.2.27      | 8C  |       | HMT 6T |
+| 2   | 1     | 6           | 0   | 0 | 0 | 0    | 28A0 / 1.0.4       | F9  | 1520  | MIT‑5000 (F280034) |
+DSP:  0-> TMS320F280034   ;  1 -> TMS320F280025
+Versionsnummer: Hex -> Dezimal
+
+
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
 Das ist ein Fehler bzw. eine Fehlermeldung.
