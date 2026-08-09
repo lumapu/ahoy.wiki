@@ -2767,6 +2767,36 @@ SN | Name | Value | Unit | Range
 </p>
 </details>
 
+### Wie wird das Firmware Update (FW_UPDATE) (0x0F) / (0x8F) verwendet
+
+Jede Firmware‑Zeile wird in bis zu drei Frames segmentiert.  
+Für jeden Frame wird der Kommando‑Identifier **FW_UPDATE (0x0F)** verwendet.  
+Nur der letzte Frame wird mit **ANSWER_FW_UPDATE (0x8F)** bestätigt.
+
+Bei erfolgreicher Antwort wird der Hex‑File‑Counter zurückgegeben.  
+Bei Fehlern (F1) muss die gesamte Zeile erneut übertragen werden.
+
+Bekannte Fehler‑Responses (UART):
+
+- 00 … 04 C2 AA  
+- 00 … 05 02 6B  
+- 00 … 06 03 2B
+
+
+Jede Firmware‑Zeile wird in bis zu drei Frames segmentiert.  
+Für jeden Frame wird der Kommando‑Identifier **FW_UPDATE (0x0F)** verwendet.  
+Nur der letzte Frame wird mit **ANSWER_FW_UPDATE (0x8F)** bestätigt.
+
+Bei erfolgreicher Antwort wird der Hex‑File‑Counter zurückgegeben.  
+Bei Fehlern (F1) muss die gesamte Zeile erneut übertragen werden.
+
+Bekannte Fehler‑Responses (UART):
+
+- 00 … 04 C2 AA  
+- 00 … 05 02 6B  
+- 00 … 06 03 2B
+
+
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
 
 Das ist ein Fehler bzw. eine Fehlermeldung.
