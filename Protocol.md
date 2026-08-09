@@ -52,7 +52,7 @@
     - [File Name: **Germany\_VDE4105**](#file-name-germany_vde4105)
     - [File Name: **LN\_50Hz**](#file-name-ln_50hz)
     - [File Name: **XXX**](#file-name-xxx)
-  - [Wie wird das Firmware Update (FW_UPDATE) (0x0F) / (0x8F) verwendet](#wie-wird-das-firmware-update-\(FW_UPDATE\)-0x0F)-/-(0x8F)-verwendet)
+  - [Wie wird das Firmware Update (FW_UPDATE) (0x0F) / (0x8F) verwendet](#wie-wird-das-firmware-update-FW_UPDATE-0x0F-0x8F-verwendet)
   - [Was bedeutet die Antwort ANSWER\_EXCEPTION\_MULTI\_ONE 0xF1 bzw. ANSWER\_EXCEPTION\_ONE\_MULTI 0xFF](#was-bedeutet-die-antwort-answer_exception_multi_one-0xf1-bzw-answer_exception_one_multi-0xff)
 - [Funkverbindung](#funkverbindung)
   - [Wird Auto-ACK vom Wechselrichter beim nRF24L01+ unterstützt](#wird-auto-ack-vom-wechselrichter-beim-nrf24l01-unterstützt)
