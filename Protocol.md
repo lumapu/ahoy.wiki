@@ -2813,6 +2813,10 @@ Alle starten mit :060000111   dann:
 | 2   | 1     | 6    | 0   | 0 | 0 | 0    | 28A0 / 1.0.4     | F9  | 1520                     | MIT-5000 (?F28034) |
 
 DSP:  0-> TMS320F28034   ;  1 -> TMS320F280025
+HM  Boards: - TMS320F28034
+HMS Boards: - TMS320F280025
+HMT Boards: - TMS320F280049
+
 Versionsnummer: Hex -> Dezimal
 
 ### Was bedeutet die Antwort ANSWER_EXCEPTION_MULTI_ONE 0xF1 bzw. ANSWER_EXCEPTION_ONE_MULTI 0xFF
